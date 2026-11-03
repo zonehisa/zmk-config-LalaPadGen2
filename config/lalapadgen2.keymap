@@ -26,6 +26,16 @@
 
 / {
     behaviors {
+        // Keep the existing layer-tap timing; tap invokes the translation macro.
+        translate_lt: translate_layer_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <150>;
+            quick-tap-ms = <150>;
+            bindings = <&mo>, <&translate_selection>;
+        };
+
         zip_dyn_scale: zip_dyn_scale {
             compatible = "zmk,behavior-zip-dynamic-scale";
             #binding-cells = <2>;
@@ -83,6 +93,16 @@
     };
 
     macros {
+        translate_selection: translate_selection {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <40>;
+            wait-ms = <80>;
+            // Each macro_tap releases the key and its implicit modifiers.
+            // Translation completion and any paste must be handled on the Mac.
+            bindings = <&macro_tap &kp LG(A) &kp LC(T)>;
+        };
+
         ng_on: ng_on {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -154,7 +174,7 @@
             &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P
             &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &mt2 LEFT_GUI SEMI
             &z_mt LEFT_SHIFT Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &mt LEFT_ALT PERIOD  &mt LEFT_SHIFT SLASH
-            &mt LEFT_SHIFT ESC  &mo FUNCTION_LAYER  &lt SECONDARY_LAYER LANGUAGE_2  &lt SECONDARY_LAYER SPACE  &mo NUM_LAYER  &mt LCTRL TAB  &mt LGUI BACKSPACE  &mo TERTIARY_LAYER  &mt RALT ENTER  &lt TERTIARY_LAYER LANGUAGE_1  &on_lt 0 LA(GRAVE)  &mt RCTRL BACKSLASH
+            &mt LEFT_SHIFT ESC  &mo FUNCTION_LAYER  &lt SECONDARY_LAYER LANGUAGE_2  &lt SECONDARY_LAYER SPACE  &mo NUM_LAYER  &mt LCTRL TAB  &mt LGUI BACKSPACE  &mo TERTIARY_LAYER  &mt RALT ENTER  &translate_lt TERTIARY_LAYER 0  &on_lt 0 LA(GRAVE)  &mt RCTRL BACKSLASH
             &mkp LCLK  &kp RIGHT  &kp DOWN  &kp LEFT  &kp UP  &kp UP  &kp LEFT  &kp DOWN  &kp RIGHT  &none
             &mkp LCLK  &mkp RCLK  &mkp MCLK  &mkp LCLK  &mkp RCLK  &mkp MCLK
             &kp LC(LEFT)  &kp LC(RIGHT)  &kp LC(UP)  &kp LC(DOWN)  &kp LCTRL  &kp LC(LEFT)  &kp LC(RIGHT)  &kp LC(UP)  &kp LC(DOWN)  &none
