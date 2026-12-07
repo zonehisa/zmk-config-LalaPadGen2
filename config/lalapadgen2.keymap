@@ -16,6 +16,10 @@
 #define FUNCTION_LAYER  6
 #define NUM_LAYER       7
 
+// Fixed delay after Ctrl+T release; ZMK cannot detect translation completion.
+// Slower/failed translation can paste stale clipboard contents.
+#define TRANSLATE_WAIT_MS 1000
+
 &mt { quick-tap-ms = <200>; };
 
 &lt {
@@ -99,8 +103,10 @@
             tap-ms = <40>;
             wait-ms = <80>;
             // Each macro_tap releases the key and its implicit modifiers.
-            // Translation completion and any paste must be handled on the Mac.
-            bindings = <&macro_tap &kp LG(A) &kp LC(T)>;
+            // The Mac translates and copies; this keyboard sends the final paste.
+            bindings = <&macro_tap &kp LG(A)>,
+                       <&macro_wait_time TRANSLATE_WAIT_MS &kp LC(T)>,
+                       <&macro_wait_time 80 &kp LG(V)>;
         };
 
         ng_on: ng_on {
